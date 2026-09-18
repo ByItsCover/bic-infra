@@ -28,6 +28,11 @@ variable "cover_db_folder_name" {
   description = "AWS S3 Cover DB folder name"
 }
 
+variable "cover_dump_name" {
+  type        = string
+  description = "AWS S3 Cover dump name"
+}
+
 # SQS
 
 variable "sqs_visibility_timeout" {
@@ -40,6 +45,53 @@ variable "sqs_deadletter_retention" {
   type        = number
   description = "SQS deadletter queue message retention in seconds"
   default     = 345600
+}
+
+# Batch
+
+variable "max_batch_vcpus" {
+  type        = number
+  description = "Maximum EC2 VCPUs a Batch job can use"
+  default     = 64
+}
+
+variable "batch_ebs_size" {
+  type        = number
+  description = "EBS Volume size for Batch"
+  default     = 50
+}
+
+variable "learn_batch_name" {
+  type        = string
+  description = "Batch env name for Learn batch job and queue"
+}
+
+variable "listopia_batch_name" {
+  type        = string
+  description = "Batch env name for Listopia batch job and queue"
+}
+
+variable "batch_envs" {
+  type = list(
+    object({
+      name             = string
+      allocation_strat = string
+      instance_types   = list(string)
+      compute_type     = string
+      image_id         = string
+    })
+  )
+  description = "List of Batch compute environment configurations"
+
+  validation {
+    condition     = contains([for env in var.batch_envs : env.name], var.learn_batch_name)
+    error_message = "Batch envs must contain an entry for 'learn' batch environment"
+  }
+
+  validation {
+    condition     = contains([for env in var.batch_envs : env.name], var.listopia_batch_name)
+    error_message = "Batch envs must contain an entry for 'listopia' batch environment"
+  }
 }
 
 # Website
@@ -69,6 +121,18 @@ variable "email_req" {
   default = {
     min_length = 6
     max_length = 254
+  }
+}
+
+variable "username_req" {
+  description = "Requirements for site preferred username"
+  type = object({
+    min_length = number
+    max_length = number
+  })
+  default = {
+    min_length = 1
+    max_length = 128
   }
 }
 

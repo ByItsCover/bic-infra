@@ -4,17 +4,28 @@ output "lambda_function_role_arn" {
   value = aws_iam_role.lambda_function_role.arn
 }
 
-output "batch_service_role_arn" {
-  value = aws_iam_role.batch_service_role.arn
-}
-
-output "ecs_instance_role_arn" {
-  value = aws_iam_instance_profile.ecs_instance_role.arn
-}
-
 output "ecs_execution_role_arn" {
   value = aws_iam_role.ecs_role.arn
 }
+
+output "scheduler_role_arn" {
+  value = aws_iam_role.scheduler_role.arn
+}
+
+output "scheduler_role_name" {
+  value = aws_iam_role.scheduler_role.name
+}
+
+output "job_role_arn" {
+  value = aws_iam_role.batch_job_role.arn
+}
+
+# Security
+
+output "lambda_sg_id" {
+  value = aws_security_group.lambda.id
+}
+
 # S3
 
 output "s3_site_bucket_id" {
@@ -27,6 +38,10 @@ output "s3_site_bucket_regional_domain" {
 
 output "s3_db_uri" {
   value = "s3://${aws_s3_bucket.cover_bucket.bucket}/${aws_s3_object.coverdb.key}"
+}
+
+output "s3_cover_dump_name" {
+  value = aws_s3_bucket.cover_dump.id
 }
 
 # CloudFront
@@ -65,10 +80,8 @@ output "suggest_ecr_name" {
   value = aws_ecr_repository.suggest.name
 }
 
-# Batch
-
-output "batch_sg_id" {
-  value = aws_security_group.batch.id
+output "learn_ecr_name" {
+  value = aws_ecr_repository.learn.name
 }
 
 # API Gateway
@@ -93,6 +106,36 @@ output "sqs_arn" {
 
 output "sqs_url" {
   value = aws_sqs_queue.embed_queue.url
+}
+
+# Batch
+
+output "learn_batch_queue_arn" {
+  value = aws_batch_job_queue.queue[var.learn_batch_name].arn
+}
+
+output "listopia_batch_queue_arn" {
+  value = aws_batch_job_queue.queue[var.listopia_batch_name].arn
+}
+
+# EventBridge
+
+output "eventbridge_deadletter_arn" {
+  value = aws_sqs_queue.eventbridge_deadletter.arn
+}
+
+# EFS
+
+output "rec_efs_system_id" {
+  value = aws_efs_file_system.rec_model.id
+}
+
+output "rec_efs_access_id" {
+  value = aws_efs_access_point.rec_model.id
+}
+
+output "rec_efs_access_arn" {
+  value = aws_efs_access_point.rec_model.arn
 }
 
 # APIs
