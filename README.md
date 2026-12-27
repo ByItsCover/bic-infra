@@ -1,6 +1,6 @@
 # Terraform Infra
 
-> Manages general terraform resources, including DB, Container Registry, and IAM Roles
+> Manages general terraform resources including DB, Container Registry, and IAM Roles
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -14,7 +14,7 @@
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.61.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
 
 ## Modules
 
